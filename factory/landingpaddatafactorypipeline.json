@@ -1,0 +1,16 @@
+{
+	"name": "landingpaddatafactorypipeline",
+	"properties": {
+		"trustModeClaimForMi": {
+			"value": "Disabled",
+			"editable": true,
+			"isExplicitlySet": false
+		}
+	},
+	"location": "westus2",
+	"identity": {
+		"type": "SystemAssigned",
+		"principalId": "d4a527f4-79c8-4fe0-9618-173954c808c6",
+		"tenantId": "e65674f0-4f18-4884-9cbb-8c59d54ef30b"
+	}
+}
