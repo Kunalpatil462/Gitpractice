@@ -60,6 +60,17 @@
 							],
 							"userProperties": [],
 							"typeProperties": {
+								"ifFalseActivities": [
+									{
+										"name": "LP_wait",
+										"type": "Wait",
+										"dependsOn": [],
+										"userProperties": [],
+										"typeProperties": {
+											"waitTimeInSeconds": 60
+										}
+									}
+								],
 								"ifTrueActivities": [
 									{
 										"name": "CP_Fullload",
