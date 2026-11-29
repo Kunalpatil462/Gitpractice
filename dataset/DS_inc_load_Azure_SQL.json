@@ -1,0 +1,39 @@
+{
+	"name": "DS_inc_load_Azure_SQL",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "LP_Azure_SQL_DB",
+			"type": "LinkedServiceReference"
+		},
+		"annotations": [],
+		"type": "AzureSqlTable",
+		"schema": [
+			{
+				"name": "schemaname",
+				"type": "varchar"
+			},
+			{
+				"name": "tablename",
+				"type": "varchar"
+			},
+			{
+				"name": "deltacol",
+				"type": "varchar"
+			},
+			{
+				"name": "last_processed_value",
+				"type": "datetime",
+				"precision": 23,
+				"scale": 3
+			},
+			{
+				"name": "foldername",
+				"type": "varchar"
+			}
+		],
+		"typeProperties": {
+			"schema": "dbo",
+			"table": "metadata_inc"
+		}
+	}
+}

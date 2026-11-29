@@ -1,0 +1,12 @@
+{
+	"name": "DS_lookup_inc_load_logic",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "LP_Azure_SQL_DB",
+			"type": "LinkedServiceReference"
+		},
+		"annotations": [],
+		"type": "AzureSqlTable",
+		"schema": []
+	}
+}
