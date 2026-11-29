@@ -74,8 +74,60 @@
 										},
 										"userProperties": [],
 										"typeProperties": {
-											"enableStaging": false
-										}
+											"source": {
+												"type": "AzureSqlSource",
+												"queryTimeout": "02:00:00",
+												"partitionOption": "None"
+											},
+											"sink": {
+												"type": "DelimitedTextSink",
+												"storeSettings": {
+													"type": "AzureBlobFSWriteSettings"
+												},
+												"formatSettings": {
+													"type": "DelimitedTextWriteSettings",
+													"quoteAllText": true,
+													"fileExtension": ".txt"
+												}
+											},
+											"enableStaging": false,
+											"translator": {
+												"type": "TabularTranslator",
+												"typeConversion": true,
+												"typeConversionSettings": {
+													"allowDataTruncation": true,
+													"treatBooleanAsNumber": false
+												}
+											}
+										},
+										"inputs": [
+											{
+												"referenceName": "CP_LP_Data",
+												"type": "DatasetReference",
+												"parameters": {
+													"schemaname": {
+														"value": "@item().SchemaName",
+														"type": "Expression"
+													},
+													"tablename": {
+														"value": "@item().TableName",
+														"type": "Expression"
+													}
+												}
+											}
+										],
+										"outputs": [
+											{
+												"referenceName": "DS_Delimited_csv",
+												"type": "DatasetReference",
+												"parameters": {
+													"foldername": {
+														"value": "@item().blobcontainer",
+														"type": "Expression"
+													}
+												}
+											}
+										]
 									}
 								]
 							}
