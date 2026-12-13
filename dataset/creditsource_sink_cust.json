@@ -1,0 +1,16 @@
+{
+	"name": "creditsource_sink_cust",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "LP_Azure_SQL_DB",
+			"type": "LinkedServiceReference"
+		},
+		"annotations": [],
+		"type": "AzureSqlTable",
+		"schema": [],
+		"typeProperties": {
+			"schema": "dbo",
+			"table": "credit_cust"
+		}
+	}
+}

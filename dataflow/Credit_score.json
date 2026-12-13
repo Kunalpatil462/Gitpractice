@@ -1,0 +1,84 @@
+{
+	"name": "Credit_score",
+	"properties": {
+		"type": "MappingDataFlow",
+		"typeProperties": {
+			"sources": [
+				{
+					"dataset": {
+						"referenceName": "Credit_score_extract",
+						"type": "DatasetReference"
+					},
+					"name": "creditscoretable",
+					"description": "Add source for credit score"
+				}
+			],
+			"sinks": [
+				{
+					"dataset": {
+						"referenceName": "creditscore_rejected",
+						"type": "DatasetReference"
+					},
+					"name": "Targetrejectrows",
+					"description": "Targetrejectedrows"
+				}
+			],
+			"transformations": [
+				{
+					"name": "Creditscorewindowfunct",
+					"description": "Creditscore_Row_number"
+				},
+				{
+					"name": "filterduplicates",
+					"description": "filter duplicates"
+				},
+				{
+					"name": "removerownumber",
+					"description": "removerownumber"
+				}
+			],
+			"scriptLines": [
+				"source(output(",
+				"          Credit_ID as integer,",
+				"          Card_Type as string,",
+				"          Credit_Name as string,",
+				"          Credit_score as integer",
+				"     ),",
+				"     allowSchemaDrift: true,",
+				"     validateSchema: false,",
+				"     isolationLevel: 'READ_UNCOMMITTED',",
+				"     format: 'table',",
+				"     partitionBy('hash', 1)) ~> creditscoretable",
+				"creditscoretable window(over(Card_Type,",
+				"          Credit_Name,",
+				"          Credit_score),",
+				"     desc(Credit_ID, true),",
+				"     ROW_NUMBER = rowNumber(),",
+				"     partitionBy('hash', 1)) ~> Creditscorewindowfunct",
+				"Creditscorewindowfunct filter(greater(ROW_NUMBER, 1),",
+				"     partitionBy('hash', 1)) ~> filterduplicates",
+				"filterduplicates select(mapColumn(",
+				"          Credit_ID,",
+				"          Card_Type,",
+				"          Credit_Name,",
+				"          Credit_score",
+				"     ),",
+				"     partitionBy('hash', 1),",
+				"     skipDuplicateMapInputs: true,",
+				"     skipDuplicateMapOutputs: true) ~> removerownumber",
+				"removerownumber sink(allowSchemaDrift: true,",
+				"     validateSchema: false,",
+				"     deletable:false,",
+				"     insertable:true,",
+				"     updateable:false,",
+				"     upsertable:false,",
+				"     recreate:true,",
+				"     format: 'table',",
+				"     skipDuplicateMapInputs: true,",
+				"     skipDuplicateMapOutputs: true,",
+				"     errorHandlingOption: 'stopOnFirstError',",
+				"     partitionBy('hash', 1)) ~> Targetrejectrows"
+			]
+		}
+	}
+}

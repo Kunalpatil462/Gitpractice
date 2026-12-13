@@ -1,0 +1,16 @@
+{
+	"name": "Credit_score_extract",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "LP_Azure_SQL_DB",
+			"type": "LinkedServiceReference"
+		},
+		"annotations": [],
+		"type": "AzureSqlTable",
+		"schema": [],
+		"typeProperties": {
+			"schema": "dbo",
+			"table": "CreditScore"
+		}
+	}
+}
