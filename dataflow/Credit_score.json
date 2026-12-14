@@ -21,11 +21,25 @@
 					},
 					"name": "Targetrejectrows",
 					"description": "Targetrejectedrows"
+				},
+				{
+					"dataset": {
+						"referenceName": "Creditscore_Topmost",
+						"type": "DatasetReference"
+					},
+					"name": "Topmost"
+				},
+				{
+					"dataset": {
+						"referenceName": "creditsource_sink_cust",
+						"type": "DatasetReference"
+					},
+					"name": "inscust"
 				}
 			],
 			"transformations": [
 				{
-					"name": "Creditscorewindowfunct",
+					"name": "Custrecords",
 					"description": "Creditscore_Row_number"
 				},
 				{
@@ -35,6 +49,17 @@
 				{
 					"name": "removerownumber",
 					"description": "removerownumber"
+				},
+				{
+					"name": "distinctcustrecords",
+					"description": "distcustrecords"
+				},
+				{
+					"name": "windowsfunction",
+					"description": "windows_function_implementation"
+				},
+				{
+					"name": "insertcust"
 				}
 			],
 			"scriptLines": [
@@ -54,8 +79,8 @@
 				"          Credit_score),",
 				"     desc(Credit_ID, true),",
 				"     ROW_NUMBER = rowNumber(),",
-				"     partitionBy('hash', 1)) ~> Creditscorewindowfunct",
-				"Creditscorewindowfunct filter(greater(ROW_NUMBER, 1),",
+				"     partitionBy('hash', 1)) ~> Custrecords",
+				"Custrecords filter(greater(ROW_NUMBER, 1),",
 				"     partitionBy('hash', 1)) ~> filterduplicates",
 				"filterduplicates select(mapColumn(",
 				"          Credit_ID,",
@@ -66,6 +91,16 @@
 				"     partitionBy('hash', 1),",
 				"     skipDuplicateMapInputs: true,",
 				"     skipDuplicateMapOutputs: true) ~> removerownumber",
+				"Custrecords filter(equals(ROW_NUMBER, 1),",
+				"     partitionBy('hash', 1)) ~> distinctcustrecords",
+				"distinctcustrecords window(over(Card_Type),",
+				"     asc(Credit_ID, true),",
+				"     rank = rank(),",
+				"          dense_rank = denseRank(),",
+				"     partitionBy('hash', 1)) ~> windowsfunction",
+				"windowsfunction split(equals(dense_rank, 1),",
+				"     disjoint: false,",
+				"     partitionBy('hash', 1)) ~> insertcust@(topmost, rejected)",
 				"removerownumber sink(allowSchemaDrift: true,",
 				"     validateSchema: false,",
 				"     deletable:false,",
@@ -77,7 +112,29 @@
 				"     skipDuplicateMapInputs: true,",
 				"     skipDuplicateMapOutputs: true,",
 				"     errorHandlingOption: 'stopOnFirstError',",
-				"     partitionBy('hash', 1)) ~> Targetrejectrows"
+				"     partitionBy('hash', 1)) ~> Targetrejectrows",
+				"insertcust@topmost sink(allowSchemaDrift: true,",
+				"     validateSchema: false,",
+				"     deletable:false,",
+				"     insertable:true,",
+				"     updateable:false,",
+				"     upsertable:false,",
+				"     format: 'table',",
+				"     skipDuplicateMapInputs: true,",
+				"     skipDuplicateMapOutputs: true,",
+				"     errorHandlingOption: 'stopOnFirstError',",
+				"     partitionBy('hash', 1)) ~> Topmost",
+				"insertcust@rejected sink(allowSchemaDrift: true,",
+				"     validateSchema: false,",
+				"     deletable:false,",
+				"     insertable:true,",
+				"     updateable:false,",
+				"     upsertable:false,",
+				"     format: 'table',",
+				"     skipDuplicateMapInputs: true,",
+				"     skipDuplicateMapOutputs: true,",
+				"     errorHandlingOption: 'stopOnFirstError',",
+				"     partitionBy('hash', 1)) ~> inscust"
 			]
 		}
 	}
