@@ -19,6 +19,7 @@
 		],
 		"type": "BlobEventsTrigger",
 		"typeProperties": {
+			"blobPathBeginsWith": "/bronze/blobs/",
 			"blobPathEndsWith": ".csv",
 			"ignoreEmptyBlobs": true,
 			"scope": "/subscriptions/a5e3e833-4dc3-4a7c-891c-c0ebce74a8d9/resourceGroups/kp_test_DEV/providers/Microsoft.Storage/storageAccounts/landingpaddevstorage",
