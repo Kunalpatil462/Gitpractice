@@ -69,7 +69,7 @@
 								"type": "Expression"
 							},
 							"tablename": {
-								"value": "@pipeline().parameters.Pipelinetablename",
+								"value": "@first(split(pipeline().parameters.Pipelinetablename,'.'))",
 								"type": "Expression"
 							}
 						}
