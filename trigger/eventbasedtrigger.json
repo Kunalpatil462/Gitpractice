@@ -1,0 +1,32 @@
+{
+	"name": "eventbasedtrigger",
+	"properties": {
+		"annotations": [],
+		"runtimeState": "Started",
+		"pipelines": [
+			{
+				"pipelineReference": {
+					"referenceName": "source_ADLSGEN2",
+					"type": "PipelineReference"
+				},
+				"parameters": {
+					"Pipelinefoldername": "@triggerBody().folderPath",
+					"Pipelinefilename": "@triggerBody().fileName",
+					"Pipelineschemaname": "dbo",
+					"Pipelinetablename": "@triggerBody().fileName"
+				}
+			}
+		],
+		"type": "BlobEventsTrigger",
+		"typeProperties": {
+			"blobPathBeginsWith": "/bronze/blobs/",
+			"blobPathEndsWith": ".csv",
+			"ignoreEmptyBlobs": true,
+			"scope": "/subscriptions/a5e3e833-4dc3-4a7c-891c-c0ebce74a8d9/resourceGroups/kp_test_DEV/providers/Microsoft.Storage/storageAccounts/landingpaddevstorage",
+			"events": [
+				"Microsoft.Storage.BlobCreated",
+				"Microsoft.Storage.BlobDeleted"
+			]
+		}
+	}
+}
