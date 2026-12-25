@@ -1,0 +1,32 @@
+{
+	"name": "Api_Source",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "Rest_API_new",
+			"type": "LinkedServiceReference",
+			"parameters": {
+				"BaseUrl": {
+					"value": "@dataset().BaseUrl_new",
+					"type": "Expression"
+				}
+			}
+		},
+		"parameters": {
+			"BaseUrl_new": {
+				"type": "string"
+			},
+			"ID": {
+				"type": "string"
+			}
+		},
+		"annotations": [],
+		"type": "RestResource",
+		"typeProperties": {
+			"relativeUrl": {
+				"value": "@dataset().ID",
+				"type": "Expression"
+			}
+		},
+		"schema": []
+	}
+}

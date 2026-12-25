@@ -1,0 +1,91 @@
+{
+	"name": "api_Url_load",
+	"properties": {
+		"activities": [
+			{
+				"name": "API_Source",
+				"type": "ForEach",
+				"dependsOn": [],
+				"userProperties": [],
+				"typeProperties": {
+					"items": {
+						"value": "@range(1,5)",
+						"type": "Expression"
+					},
+					"activities": [
+						{
+							"name": "Api_load",
+							"type": "Copy",
+							"dependsOn": [],
+							"policy": {
+								"timeout": "0.12:00:00",
+								"retry": 0,
+								"retryIntervalInSeconds": 30,
+								"secureOutput": false,
+								"secureInput": false
+							},
+							"userProperties": [],
+							"typeProperties": {
+								"source": {
+									"type": "RestSource",
+									"httpRequestTimeout": "00:01:40",
+									"requestInterval": "00.00:00:00.010",
+									"requestMethod": "GET",
+									"paginationRules": {
+										"supportRFC5988": "true"
+									}
+								},
+								"sink": {
+									"type": "DelimitedTextSink",
+									"storeSettings": {
+										"type": "AzureBlobFSWriteSettings"
+									},
+									"formatSettings": {
+										"type": "DelimitedTextWriteSettings",
+										"quoteAllText": true,
+										"fileExtension": ".txt"
+									}
+								},
+								"enableStaging": false
+							},
+							"inputs": [
+								{
+									"referenceName": "Api_Source",
+									"type": "DatasetReference",
+									"parameters": {
+										"BaseUrl_new": {
+											"value": "@pipeline().parameters.PPbaseUrl",
+											"type": "Expression"
+										},
+										"ID": {
+											"value": "@item()",
+											"type": "Expression"
+										}
+									}
+								}
+							],
+							"outputs": [
+								{
+									"referenceName": "DSApisink",
+									"type": "DatasetReference",
+									"parameters": {
+										"dssink": {
+											"value": "@item()",
+											"type": "Expression"
+										}
+									}
+								}
+							]
+						}
+					]
+				}
+			}
+		],
+		"parameters": {
+			"PPbaseUrl": {
+				"type": "string"
+			}
+		},
+		"annotations": []
+	}
+}
