@@ -1,0 +1,31 @@
+{
+	"name": "DS_child_nested",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "LS_LP_DL_Storage",
+			"type": "LinkedServiceReference"
+		},
+		"parameters": {
+			"P_Foldername": {
+				"type": "string"
+			}
+		},
+		"annotations": [],
+		"type": "DelimitedText",
+		"typeProperties": {
+			"location": {
+				"type": "AzureBlobFSLocation",
+				"folderPath": {
+					"value": "@dataset().P_Foldername",
+					"type": "Expression"
+				},
+				"fileSystem": "bronze"
+			},
+			"columnDelimiter": ",",
+			"escapeChar": "\\",
+			"firstRowAsHeader": true,
+			"quoteChar": "\""
+		},
+		"schema": []
+	}
+}
