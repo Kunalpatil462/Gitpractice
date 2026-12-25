@@ -1,0 +1,38 @@
+{
+	"name": "sinkdatasetchild",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "LS_LP_DL_Storage",
+			"type": "LinkedServiceReference"
+		},
+		"parameters": {
+			"Pfoldername": {
+				"type": "string"
+			},
+			"Pfilename": {
+				"type": "string"
+			}
+		},
+		"annotations": [],
+		"type": "DelimitedText",
+		"typeProperties": {
+			"location": {
+				"type": "AzureBlobFSLocation",
+				"fileName": {
+					"value": "@replace(\n    dataset().Pfilename,\n    '.csv',\n    concat('_',formatDateTime(utcNow(),'yyyyMMdd_HHmmss'),'.csv')\n)",
+					"type": "Expression"
+				},
+				"folderPath": {
+					"value": "@dataset().Pfoldername",
+					"type": "Expression"
+				},
+				"fileSystem": "silver"
+			},
+			"columnDelimiter": ",",
+			"escapeChar": "\\",
+			"firstRowAsHeader": true,
+			"quoteChar": "\""
+		},
+		"schema": []
+	}
+}
